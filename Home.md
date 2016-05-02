@@ -15,6 +15,13 @@ some stuff to consider later:
 		}, [])
 
 
+	stickers
+		.reduce((acc, curr) => {
+			acc[curr.dataset.p] += curr.dateset.v;
+			return acc;
+		}, [0,0,0,0,0,0,0,0])
+		.map(x => x&0b111);
+		
 		
 	// generate o array
 
@@ -30,6 +37,16 @@ some stuff to consider later:
 		.filter(x => x.dataset.v & 0b1100)   // v==4 || v==8
 		.map(x => x.dataset.o)
 
+		
+	// or
+	
+	stickers
+		.filter(x => x.dataset.v & 0b1100)   // v==4 || v==8
+		.reduce((acc, curr) => {
+			acc[curr.dataset.p] = curr.dataset.o;
+			return accl
+		}, [0,0,0,0,0,0,0,0]);
+		
 
 
 	var p2 = p.reduce((acc, curr, i) => curr&0b100 ? acc + (1<<i) : acc, 0);
